@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play BLACKOUT</title>
+<meta name="description" content="Run the city grid for 24 hours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="playing">
+<div class="wrap">
+<nav aria-label="Main"><a class="brand" href="index.html">⚡ BLACKOUT</a><a href="index.html">Home</a><a href="game.html" aria-current="page">Play</a><a href="how-to-play.html">How to play</a><a href="statistics.html">Statistics</a><a href="about.html">About</a></nav>
+<main>
+
+<div class="top"><div><h1 id="title">Daily</h1></div><div class="clock" id="clock">00:00</div></div>
+<p class="cond" id="cond"></p>
+<div class="timeline" id="timeline" aria-label="Hours of the day"></div>
+<div class="city" data-skyline></div>
+<div class="meters">
+  <div>Morale<b id="morale"></b><div class="bar"><span id="moraleBar"></span></div></div>
+  <div>Battery MWh<b id="battery"></b><div class="bar"><span id="batteryBar"></span></div></div>
+  <div>Diesel hours<b id="fuel"></b></div>
+</div>
+<div id="controls">
+  <div class="balance">
+    <span>Demand</span><div class="bar"><span id="loadBar"></span></div><span id="loadNum"></span>
+    <span>Supply</span><div class="bar"><span id="genBar"></span><span id="backupBar"></span></div><span id="genNum"></span>
+  </div>
+  <div class="mix" id="mix"></div>
+  <p id="verdict" aria-live="polite"></p>
+  <div class="switches" id="switches"></div>
+  <button class="btn" id="run" type="button">Run this hour</button>
+  <h2>Forecast</h2>
+  <div class="tableWrap"><table><thead><tr><th>Hour</th><th>Demand MW</th><th>Hydro + solar MW</th></tr></thead><tbody id="forecast"></tbody></table></div>
+</div>
+<section class="card" id="end" hidden>
+  <h2 id="endTitle"></h2>
+  <div class="stars" id="endStars"></div>
+  <div class="score" id="endScore"></div>
+  <p id="endDetail"></p>
+  <pre id="share"></pre>
+  <button class="btn" id="copy" type="button">Copy result</button>
+  <button class="btn alt" id="again" type="button">Practice on a new city</button>
+</section>
+</main>
+</div>
+<script src="js/daily.js"></script>
+<script src="js/power.js"></script>
+<script src="js/main.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

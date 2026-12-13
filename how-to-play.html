@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to play BLACKOUT</title>
+<meta name="description" content="Rules of the BLACKOUT power grid game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<div class="wrap">
+<nav aria-label="Main"><a class="brand" href="index.html">⚡ BLACKOUT</a><a href="index.html">Home</a><a href="game.html">Play</a><a href="how-to-play.html" aria-current="page">How to play</a><a href="statistics.html">Statistics</a><a href="about.html">About</a></nav>
+<main>
+
+<h1>How to play</h1>
+<p>You run the grid for one day, 24 turns of one hour each. Keep morale above zero until midnight.</p>
+<h2>Each hour</h2>
+<ol>
+<li>Compare demand with supply.</li>
+<li>Switch districts off, or start the diesel backup, until the grid is stable.</li>
+<li>Check the three-hour forecast, then run the hour.</li>
+</ol>
+<h2>Your power</h2>
+<ul>
+<li><strong>Hydro</strong> runs all day and changes a little each hour.</li>
+<li><strong>Solar</strong> only works in daylight.</li>
+<li><strong>Battery</strong> charges from spare power and covers shortfalls by itself, up to 25 MW in an hour. It holds 70 MWh.</li>
+<li><strong>Diesel</strong> adds 20 MW. You have fuel for five hours.</li>
+</ul>
+<h2>Cutting power</h2>
+<p>Every district you switch off costs morale. Keeping the same one off for consecutive hours costs more each time, so take turns.</p>
+<div class="tableWrap"><table><thead><tr><th>District</th><th>First hour off</th></tr></thead><tbody>
+<tr><td>Hospital</td><td>16</td></tr><tr><td>Water pumps</td><td>8</td></tr><tr><td>Each street of houses (1, 2, 3)</td><td>2</td></tr><tr><td>Metro</td><td>5 (9 at rush hour)</td></tr><tr><td>Factories</td><td>4</td></tr>
+</tbody></table></div>
+<p>An hour with everything powered restores 2 morale.</p>
+<h2>Overload</h2>
+<p>If demand is higher than supply plus battery, the whole grid trips. You lose 25 morale.</p>
+<h2>Scoring</h2>
+<p>You score 1 point per MWh delivered and 10 per morale point left, plus 500 for reaching midnight. Finish with 35 morale for two stars and 65 for three.</p>
+<a class="btn" href="game.html">Play now</a>
+</main>
+</div>
+</body>
+</html>

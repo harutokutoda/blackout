@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BLACKOUT</title>
+<meta name="description" content="Keep the city alive. A daily power-grid strategy game in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="">
+<div class="wrap">
+<nav aria-label="Main"><a class="brand" href="index.html">⚡ BLACKOUT</a><a href="index.html" aria-current="page">Home</a><a href="game.html">Play</a><a href="how-to-play.html">How to play</a><a href="statistics.html">Statistics</a><a href="about.html">About</a></nav>
+<main>
+
+<span class="online">ONLINE</span>
+<h1>Keep the city alive.</h1>
+<p class="lead">One city. Limited energy. Endless pressure.</p>
+<div class="city" data-skyline></div>
+<section class="card" id="today">
+  <span class="tag">Today's challenge · <span data-num></span></span>
+  <h2 data-cond></h2>
+  <p data-note></p>
+  <p class="tag" data-state></p>
+  <a class="btn" href="game.html" data-play>Play now</a>
+  <a class="btn alt" href="game.html#practice">Practice run</a>
+</section>
+<noscript><p>BLACKOUT needs JavaScript turned on.</p></noscript>
+</main>
+</div>
+<script src="js/daily.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

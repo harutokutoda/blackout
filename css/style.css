@@ -1,0 +1,72 @@
+/* BLACKOUT: a night-shift grid control room. Single dark look by design. */
+:root{
+  color-scheme:dark;
+  --night:#0d1226; --panel:#171e3a; --line:#2c365f; --text:#e9ecf8; --muted:#97a1c6;
+  --amber:#ffb53d; --water:#55cfe6; --alarm:#ff6464; --ember:#e8792f;
+  --display:'Chakra Petch',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--text);font:15px/1.55 var(--body)}
+.wrap{max-width:640px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--water)}
+:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:.02em}
+h2{font-size:1.2rem;margin:26px 0 8px}
+p{margin:8px 0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px;font-family:var(--display)}
+nav a{color:var(--muted);text-decoration:none;padding:4px 0}
+nav a[aria-current]{color:var(--amber);border-bottom:2px solid var(--amber)}
+nav .brand{color:var(--text);font-weight:700;letter-spacing:.14em;flex-basis:100%}
+.online{font:500 .72rem var(--mono);color:var(--water);letter-spacing:.18em}
+.online::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--water);margin-right:7px;box-shadow:0 0 8px var(--water)}
+.lead{font-size:1.05rem;color:var(--muted)}
+
+.city{margin:18px 0}
+.city svg{display:block;width:100%;height:auto}
+.ground{fill:#141b38;stroke:var(--line)}
+.base-left{fill:#0a0f22}
+.base-right{fill:#070b19}
+.road{fill:#222b50}
+.left{fill:#2a3566}
+.right{fill:#1e274d}
+.roof{fill:#3d4a86}
+.win{fill:var(--amber);transition:fill .35s}
+.win.side{fill:#c98620}
+.cross{fill:var(--alarm)}
+.city text{fill:var(--text);font:600 9px var(--mono);text-anchor:middle;letter-spacing:.08em;paint-order:stroke;stroke:var(--night);stroke-width:3px}
+.district.dark .left{fill:#171e3c}
+.district.dark .right{fill:#11172f}
+.district.dark .roof{fill:#222a4e}
+.district.dark .win{fill:#090d1d}
+.district.dark .cross{fill:#6b3048}
+.city text.dark{fill:var(--alarm)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px}
+.card h2{margin:0 0 4px}
+.tag{font:500 .72rem var(--mono);color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.btn{display:block;width:100%;text-align:center;font:700 1.05rem var(--display);letter-spacing:.06em;background:var(--amber);color:#1a1204;border:0;border-radius:4px;padding:14px;margin-top:14px;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+ul,ol{padding-left:20px}
+li{margin:5px 0}
+.tableWrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tiles div{background:var(--panel);padding:12px}
+.tiles div:last-child{grid-column:1/-1}
+.tiles b{display:block;font:600 1.7rem var(--mono)}
+.tiles span{color:var(--muted);font-size:.82rem}
+.history{list-style:none;padding:0}
+.history li{border-bottom:1px solid var(--line);padding:10px 0}
+.history li div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}
+.history span,.empty{color:var(--muted)}
+.strip,.timeline{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:6px}
+.strip i,.timeline i{height:8px;background:var(--line)}
+i.full{background:var(--amber)!important}
+i.cut{background:var(--ember)!important}
+i.trip{background:var(--alarm)!important}
+i.now{background:var(--text)!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
