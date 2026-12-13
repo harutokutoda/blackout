@@ -50,7 +50,7 @@
 
     var v = $('verdict');
     if (p.trip) { v.textContent = 'Overloaded. Running this hour blacks out the whole city (' + p.change + ' morale). Switch something off.'; v.className = 'bad'; }
-    else if (p.change < 0) { v.textContent = 'Stable, but people notice the cuts: ' + p.change + ' morale.'; v.className = 'warn'; }
+    else if (p.change < 0) { var d = p.toBattery - p.fromBattery; v.textContent = 'Stable. Battery ' + (d > 0 ? '+' : '') + d + ' MWh · Morale ' + p.change + '.'; v.className = 'warn'; }
     else { v.textContent = p.fromBattery ? 'Stable. Battery covers ' + p.fromBattery + ' MW.' : 'Stable. Battery charges ' + p.toBattery + ' MW.'; v.className = 'ok'; }
 
     Power.DISTRICTS.forEach(function (d) {
